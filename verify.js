@@ -9,7 +9,7 @@ f.addEventListener('submit',function(e){
  .then(function(x){if(!x.ok)throw 0;return x.json()})
  .then(function(rows){
   if(rows.length){var o=rows[0];r.className='ok';r.style.display='';
-   r.innerHTML='<strong>Attendance certificate found</strong><dl><dt>Name</dt><dd>'+esc(o.full_name)+'</dd><dt>Course</dt><dd>'+esc(o.course_name)+'</dd><dt>Date</dt><dd>'+esc(o.issue_date)+'</dd></dl><small>Course attendance certificate only. Not an academic degree, accredited credit or professional licensure.</small>';
+   r.innerHTML='<strong>Attendance certificate found</strong><dl><dt>Name</dt><dd>'+esc(o.full_name)+'</dd><dt>Course</dt><dd>'+esc(o.course_name)+'</dd></dl><small>Course attendance certificate only. Not an academic degree, accredited credit or professional licensure.</small>';
   }else{r.className='no';r.style.display='';r.innerHTML='<strong>Not found.</strong> No certificate matches this serial number. Please check it and try again.'}
  }).catch(function(){r.className='no';r.style.display='';r.textContent='Could not check right now. Please try again later.'});
 });
