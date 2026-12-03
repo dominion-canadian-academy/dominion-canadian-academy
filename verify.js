@@ -12,4 +12,7 @@ f.addEventListener('submit',function(e){
    r.innerHTML='<strong>Attendance certificate found</strong><dl><dt>Name</dt><dd>'+esc(o.full_name)+'</dd><dt>Course</dt><dd>'+esc(o.course_name)+'</dd><dt>Date</dt><dd>'+esc(o.issue_date)+'</dd></dl><small>Course attendance certificate only. Not an academic degree, accredited credit or professional licensure.</small>';
   }else{r.className='no';r.style.display='';r.innerHTML='<strong>Not found.</strong> No certificate matches this serial number. Please check it and try again.'}
  }).catch(function(){r.className='no';r.style.display='';r.textContent='Could not check right now. Please try again later.'});
-});})();
+});
+var q=new URLSearchParams(location.search).get('serial');
+if(q){document.getElementById('serial').value=q;f.dispatchEvent(new Event('submit',{cancelable:true}))}
+})();
