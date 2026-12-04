@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج تجريبي: بوت طلبات وحجوزات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#d9d4cc;height:100dvh;display:flex;flex-direction:column}
+.demo{background:#b45309;color:#fff;font-size:12px;text-align:center;padding:5px 8px}
+.top{background:#075e54;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:20px}
+.top b{display:block;font-size:15px}.top small{opacity:.8;font-size:11px}
+#chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:#ece5dd}
+.m{max-width:82%;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.55;white-space:pre-wrap;box-shadow:0 1px 1px #0002}
+.b{background:#fff;align-self:flex-start;border-top-right-radius:2px}
+.u{background:#dcf8c6;align-self:flex-end;border-top-left-radius:2px}
+.q{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#ece5dd}
+.q button{border:1px solid #075e54;background:#fff;color:#075e54;border-radius:16px;padding:6px 12px;font-size:13px;font-family:inherit}
+.in{display:flex;gap:6px;padding:8px;background:#f0f0f0}
+.in input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:14px;font-family:inherit}
+.in button{border:0;background:#075e54;color:#fff;border-radius:50%;width:42px;font-size:18px}
+#own{position:fixed;top:60px;left:8px;right:8px;background:#111;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;transform:translateY(-140%);transition:.4s;z-index:9;white-space:pre-wrap;line-height:1.5}
+#own.s{transform:none}#own b{color:#facc15}
+</style></head><body>
+<div class="demo">نموذج تجريبي ببيانات مثال. المطعم والأسعار مش حقيقيين، ومش متوصل بواتساب فعلي.</div>
+<div class="top"><div class="av">🍗</div><div><b>مطعم الأصيل (تجريبي)</b><small>بوت الطلبات والحجز</small></div></div>
+<div id="own"></div>
+<div id="chat"></div><div class="q" id="q"></div>
+<form class="in" id="f"><input id="t" placeholder="اكتب رسالة" autocomplete="off"><button>➤</button></form>
+<script>
+const MENU=[["فراخ مشوية نص",120],["كباب ربع كيلو",150],["كفتة ربع كيلو",130],["طبق أرز",25],["سلطة",20],["بيبسي",15]];
+const chat=document.getElementById('chat'),q=document.getElementById('q'),t=document.getElementById('t');
+let cart=[],st='idle',bk={};
+const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+function add(txt,c){const d=document.createElement('div');d.className='m '+c;d.textContent=txt;chat.appendChild(d);chat.scrollTop=1e6}
+function opts(a){q.innerHTML='';a.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>send(x);q.appendChild(b)})}
+function bot(txt,o){setTimeout(()=>{add(txt,'b');opts(o||MAIN)},450)}
+const MAIN=['📋 المنيو','🛒 عايز اطلب','📅 احجز طاولة','⏰ مواعيدكم؟','📍 العنوان والتوصيل'];
+function notify(h){const o=document.getElementById('own');o.innerHTML='<b>📲 إشعار لصاحب المحل (واتساب)</b>\n'+h;o.className='s';setTimeout(()=>o.className='',6500)}
+function menuTxt(){return 'المنيو:\n'+MENU.map((m,i)=>toAr(i+1)+'. '+m[0]+' - '+toAr(m[1])+' ج').join('\n')}
+function total(){return cart.reduce((s,c)=>s+c[1],0)}
+function cartTxt(){const m={};cart.forEach(c=>m[c[0]]=(m[c[0]]||0)+1);return Object.entries(m).map(([k,v])=>toAr(v)+' × '+k).join('\n')}
+function reply(raw){
+ const s=norm(raw);
+ if(st==='order'){
+  if(/تاكيد|خلاص|كده|تمام|ابعت/.test(s)&&cart.length){st='addr';return bot('تمام. ابعتلي العنوان ورقم موبايلك للتوصيل.',['استلام من الفرع'])}
+  const hit=MENU.findIndex((m,i)=>s==String(i+1)||s.includes(norm(m[0]).split(' ')[0]));
+  if(hit>=0){cart.push(MENU[hit]);return bot('اتضاف: '+MENU[hit][0]+'\nطلبك لحد دلوقتي:\n'+cartTxt()+'\nالإجمالي: '+toAr(total())+' ج',['خلاص كده','🔄 الغي الطلب'].concat(MENU.slice(0,3).map(m=>m[0])))}
+  if(/الغ/.test(s)){cart=[];st='idle';return bot('اتلغى الطلب.')}
+  return bot('اختار صنف من المنيو أو اكتب رقمه، ولما تخلص اكتب "خلاص".',['خلاص كده'].concat(MENU.map(m=>m[0])))
+ }
+ if(st==='addr'){
+  const id='#'+toAr(1000+Math.floor(Math.random()*900));
+  const pick=/استلام/.test(s),fee=pick?0:20;
+  const msg='تم تسجيل طلبك '+id+'\n'+cartTxt()+'\nالتوصيل: '+toAr(fee)+' ج\nالإجمالي: '+toAr(total()+fee)+' ج (كاش عند الاستلام)\nهيوصلك خلال ٤٠ دقيقة تقريبا. شكرا لك!';
+  notify('طلب جديد '+id+'\n'+cartTxt()+'\nالإجمالي '+toAr(total()+fee)+' ج\n'+(pick?'استلام من الفرع':'العنوان: '+raw));
+  cart=[];st='idle';return bot(msg)
+ }
+ if(st==='b1'){bk.n=raw.replace(/\D/g,'')||raw;st='b2';return bot('تمام. اليوم والساعة كام؟',['النهارده ٨ مساء','بكره ٩ مساء','الجمعة ٣ العصر'])}
+ if(st==='b2'){bk.when=raw;st='b3';return bot('اسمك ايه للحجز؟',[])}
+ if(st==='b3'){const id='#'+toAr(200+Math.floor(Math.random()*90));
+  notify('حجز جديد '+id+'\nالاسم: '+raw+'\nالعدد: '+toAr(bk.n)+'\nالموعد: '+bk.when);
+  st='idle';return bot('تم حجز طاولة '+id+' باسم '+raw+'\nلـ '+toAr(bk.n)+' أفراد، '+bk.when+'.\nهنبعتلك تذكير قبلها بساعة.')}
+ if(/منيو|قايمه|اكل|اسعار|سعر/.test(s))return bot(menuTxt());
+ if(/اطلب|طلب|اوردر|عايز|عاوز|توصيل لي/.test(s)&&!/عنوان/.test(s)){st='order';cart=[];return bot('حاضر. '+menuTxt()+'\n\nاكتب اسم الصنف أو رقمه.',MENU.map(m=>m[0]))}
+ if(/احجز|حجز|طاوله|ترابيزه/.test(s)){st='b1';return bot('اكيد. كام فرد؟',['٢','٤','٦'])}
+ if(/ميعاد|مواعيد|بتفتحو|بتقفلو|فاتح|ساعه|امتي/.test(s))return bot('بنفتح كل يوم من ١٢ الضهر لـ ١٢ بالليل، والجمعة من ٢ العصر.');
+ if(/عنوان|فين|مكان|توصيل|دليفري|ديليفري|منطقه/.test(s))return bot('فرعنا في وسط البلد (عنوان مثال). التوصيل ٢٠ ج داخل المنطقة، وبيوصل خلال ٤٠ دقيقة تقريبا. والاستلام من الفرع مجاني.');
+ if(/دفع|فيزا|كاش|فودافون/.test(s))return bot('الدفع كاش عند الاستلام، أو فودافون كاش.');
+ if(/اهلا|مرحبا|سلام|هاي|صباح|مساء/.test(s))return bot('اهلا وسهلا بيك في مطعم الأصيل! اقدر اساعدك ازاي؟');
+ if(/شكرا|تسلم/.test(s))return bot('العفو! في الخدمة دايما 🌹');
+ notify('سؤال محتاج رد منك:\n"'+raw+'"');
+ return bot('مش متأكد من الإجابة، حولت سؤالك لصاحب المحل وهيرد عليك في اقرب وقت.')
+}
+function send(x){x=x.replace(/^[^\u0600-\u06FF\d]+/,'').trim()||x;add(x,'u');q.innerHTML='';reply(x)}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=t.value.trim();if(!v)return;t.value='';send(v)};
+add('اهلا بيك في مطعم الأصيل! 👋 اقدر اخد طلبك، احجزلك طاولة، او اجاوب على اي سؤال.','b');opts(MAIN);
+</script></body></html>
