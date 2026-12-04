@@ -141,6 +141,7 @@
     color:var(--rose-soft);border:1px solid rgba(201,115,127,.38);
     border-radius:999px;padding:2px 11px;margin-bottom:10px;
   }
+  .slot-text.msg{color:var(--ink);font-size:20px;text-align:center;line-height:1.9}
   .slot-text{margin:0;color:var(--muted);font-size:14px;line-height:1.95}
 
   .count-grid{
@@ -190,7 +191,7 @@
   .secret-text{
     max-width:400px;margin:16px auto 0;padding:18px 16px;
     border-radius:16px;border:1px dashed rgba(201,115,127,.4);
-    background:rgba(201,115,127,.05);color:var(--muted);font-size:14px;
+    background:rgba(201,115,127,.07);color:var(--rose-soft);font-size:22px;text-align:center;line-height:1.8;font-weight:700;
   }
 
   .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 18px}
@@ -316,8 +317,7 @@
   <section class="card">
     <div class="card-label">رسالة مني</div>
     <div class="slot" data-slot="message">
-      <span class="slot-tag">لسه محتاج يتكتب</span>
-      <p class="slot-text">هنا هتتحط رسالتك ليها. الكلام اللي هنا مؤقت، وأول ما تكتب رسالتك هياخد مكانه.</p>
+      <p class="slot-text msg">مفيش حد يملي عيني غيرك مع انك متخلفة عقليا</p>
     </div>
   </section>
 
@@ -339,19 +339,6 @@
   </section>
 
   <section class="card">
-    <div class="card-label">بقالنا مع بعض</div>
-    <div class="slot" data-slot="date" id="dateSlot">
-      <span class="slot-tag">مكان التاريخ</span>
-      <p class="slot-text">لما نحدد تاريخ البداية، العداد هيشتغل لوحده.</p>
-    </div>
-    <div class="count-grid" id="countGrid" hidden>
-      <div class="count-cell"><span class="count-num" id="cDays">٠</span><span class="count-lbl">يوم</span></div>
-      <div class="count-cell"><span class="count-num" id="cHours">٠</span><span class="count-lbl">ساعة</span></div>
-      <div class="count-cell"><span class="count-num" id="cMins">٠</span><span class="count-lbl">دقيقة</span></div>
-    </div>
-  </section>
-
-  <section class="card">
     <div class="card-label">حاجات بحبها فيكي</div>
     <ul class="likes-list">
       <li class="like" data-slot="like"><span class="dot"></span><span>مكان حاجة بتحبيها</span><span class="slot-tag">فاضي</span></li>
@@ -369,10 +356,7 @@
       </svg>
       <span>دوسي على الوردة</span>
     </button>
-    <p class="secret-text" id="secretText" data-slot="secret" hidden>
-      <span class="slot-tag">مكان الجملة المخفية</span>
-      هنا هتتحط جملة صغيرة، تظهر بس لما تدوس على الوردة.
-    </p>
+    <p class="secret-text" id="secretText" data-slot="secret" hidden>بحبك يا بنت المجنونة</p>
   </section>
 
   <footer class="closing">
@@ -401,9 +385,6 @@
 </main>
 
 <script>
-  // ===== تاريخ البداية: حط التاريخ هنا بالشكل ده "2025-01-01T20:00:00+02:00" =====
-  var START_DATE = "";
-
   var body = document.body;
   var veil = document.getElementById('veil');
   var openBtn = document.getElementById('openBtn');
@@ -459,27 +440,6 @@
   }
   openBtn.addEventListener('click', openPage);
 
-  // ===== العداد =====
-  function arNum(n){
-    return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
-  }
-  function tick(){
-    var start = Date.parse(START_DATE);
-    if (isNaN(start)) return;
-    var diff = Date.now() - start;
-    if (diff < 0) diff = 0;
-    var mins = Math.floor(diff / 60000);
-    document.getElementById('cDays').textContent = arNum(Math.floor(mins / 1440));
-    document.getElementById('cHours').textContent = arNum(Math.floor(mins / 60) % 24);
-    document.getElementById('cMins').textContent = arNum(mins % 60);
-  }
-  if (START_DATE && !isNaN(Date.parse(START_DATE))){
-    document.getElementById('dateSlot').hidden = true;
-    document.getElementById('countGrid').hidden = false;
-    tick();
-    window.setInterval(tick, 30000);
-  }
-
   // ===== الجملة المخفية =====
   var secretBtn = document.getElementById('secretBtn');
   var secretText = document.getElementById('secretText');
@@ -516,4 +476,4 @@
   });
 </script>
 </body>
-</html>
+  </html>
