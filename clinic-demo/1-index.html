@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز الشفاء الطبي | عيادات متخصصة في القاهرة (نموذج)</title>
+<meta name="description" content="نموذج موقع لمركز طبي: خدمات، أسعار، أطباء، مواعيد، وحجز عبر واتساب.">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--g:#0f766e;--g2:#14b8a6;--d:#0b2e2b;--bg:#f6fbfa;--t:#1f2937;--m:#6b7280;--gold:#d4a24c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;color:var(--t);background:#fff;line-height:1.8;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.demo{background:#fff7e0;color:#6b4e00;font-size:13px;text-align:center;padding:6px 10px;border-bottom:1px solid #f0dca0}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);box-shadow:0 1px 0 #e5eceb}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--d);font-size:19px}
+.logo i{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--g),var(--g2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px}
+nav ul{display:none;list-style:none;gap:22px;font-size:15px;color:var(--m)}
+nav a:hover{color:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn-w{background:#25d366;color:#fff;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+.btn-o{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn-s{padding:8px 16px;font-size:14px}
+.hero{background:linear-gradient(160deg,#e6f6f3 0%,#fff 60%);padding:46px 0 38px;overflow:hidden}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.tag{display:inline-block;background:#d9f2ee;color:var(--g);padding:4px 14px;border-radius:99px;font-size:14px;font-weight:700}
+h1{font-size:32px;line-height:1.4;color:var(--d);margin:12px 0}
+h1 span{color:var(--g)}
+.hero p{color:var(--m);font-size:17px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-size:26px;color:var(--g)}
+.stats small{color:var(--m)}
+.art{background:linear-gradient(135deg,var(--g),var(--g2));border-radius:26px;aspect-ratio:5/4;display:grid;place-items:center;position:relative;box-shadow:0 20px 40px rgba(15,118,110,.25)}
+.art svg{width:46%;opacity:.95}
+.art .chip{position:absolute;background:#fff;border-radius:14px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--d);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.chip.a{top:8%;right:6%}.chip.b{bottom:9%;left:6%}
+section{padding:54px 0}
+section.alt{background:var(--bg)}
+h2{font-size:26px;color:var(--d);text-align:center}
+.sub{text-align:center;color:var(--m);margin:6px 0 30px}
+.grid{display:grid;gap:16px}
+.card{background:#fff;border:1px solid #e5eceb;border-radius:18px;padding:22px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,118,110,.12)}
+.ic{width:46px;height:46px;border-radius:12px;background:#e6f6f3;display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.srv{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.srv h3{font-size:17px;color:var(--d)}
+.price{white-space:nowrap;background:#e6f6f3;color:var(--g);padding:3px 12px;border-radius:99px;font-weight:700;font-size:15px}
+.card p{color:var(--m);font-size:14.5px;margin-top:6px}
+.doc{text-align:center}
+.av{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#bfe9e3,#7fd1c6);display:grid;place-items:center;font-size:40px}
+.doc h3{color:var(--d);font-size:18px}
+.doc em{display:block;color:var(--g);font-style:normal;font-weight:700;font-size:14px}
+.doc small{color:var(--m)}
+.hours{display:grid;gap:22px}
+.hrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #dbe5e3}
+.hrow:last-child{border:0}
+.closed{color:#b91c1c}
+.map{background:linear-gradient(135deg,#dff3ef,#c8e8e2);border-radius:18px;min-height:230px;display:grid;place-items:center;text-align:center;padding:20px}
+.map span{font-size:44px}
+.q{font-size:15.5px}
+.q b{display:block;color:var(--d);margin-top:12px}
+.stars{color:var(--gold);letter-spacing:2px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gal div{border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:10px;background:linear-gradient(135deg,var(--g),var(--g2))}
+.gal div:nth-child(2){background:linear-gradient(135deg,#0b2e2b,#14746c)}
+.gal div:nth-child(3){background:linear-gradient(135deg,#d4a24c,#e9c680)}
+.gal div:nth-child(4){background:linear-gradient(135deg,#2f9e8f,#8fd9cf)}
+.gal div:nth-child(5){background:linear-gradient(135deg,#14746c,#0b2e2b)}
+.gal div:nth-child(6){background:linear-gradient(135deg,#7fd1c6,#14b8a6)}
+form{display:grid;gap:12px;max-width:520px;margin:auto}
+input,select{width:100%;padding:13px 14px;border:1px solid #cfdad8;border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
+footer{background:var(--d);color:#cfe3e0;padding:34px 0 90px;text-align:center;font-size:14px}
+footer b{color:#fff;font-size:18px;display:block;margin-bottom:6px}
+.fab{position:fixed;bottom:16px;left:16px;right:16px;z-index:30;display:flex}
+.fab a{flex:1;justify-content:center;padding:14px;font-size:17px}
+@media(min-width:760px){
+ nav ul{display:flex}
+ .hero .wrap{grid-template-columns:1.1fr .9fr}
+ h1{font-size:42px}
+ .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+ .hours{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(3,1fr)}
+ .fab{left:auto;right:22px;width:auto}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<div class="demo">هذا موقع تجريبي لعرض الشكل والمميزات. الاسم والأطباء والأسعار والآراء كلها بيانات مثال وليست حقيقية.</div>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><i>✚</i>مركز الشفاء الطبي</a>
+ <nav><ul><li><a href="#services">الخدمات</a></li><li><a href="#doctors">الأطباء</a></li><li><a href="#hours">المواعيد</a></li><li><a href="#reviews">آراء المرضى</a></li><li><a href="#book">احجز</a></li></ul></nav>
+ <a class="btn btn-w btn-s" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF">واتساب</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="tag">مركز طبي متكامل · القاهرة</span>
+  <h1>رعاية طبية <span>تطمنك</span>، وحجز في دقيقة</h1>
+  <p>أطباء استشاريون، أجهزة حديثة، ومواعيد منظمة بدون انتظار طويل. احجز كشفك من الموبايل وهنرد عليك في نفس اليوم.</p>
+  <div class="cta">
+   <a class="btn btn-w" href="#book">احجز موعدك الآن</a>
+   <a class="btn btn-o" href="#services">شوف الخدمات والأسعار</a>
+  </div>
+  <div class="stats">
+   <div><b>+12</b><small>سنة خبرة</small></div>
+   <div><b>6</b><small>تخصصات</small></div>
+   <div><b>+8000</b><small>مريض (مثال)</small></div>
+  </div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="12" width="24" height="76" rx="6" fill="#ffffff22"/><rect x="12" y="38" width="76" height="24" rx="6" fill="#ffffff22"/></svg>
+  <div class="chip a">⭐ تقييم 4.9</div>
+  <div class="chip b">🕘 حجز في نفس اليوم</div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2>خدماتنا وأسعارها</h2>
+ <p class="sub">أسعار واضحة من أول يوم. (أسعار مثال)</p>
+ <div class="grid g3">
+  <div class="card"><div class="ic">🩺</div><div class="srv"><h3>كشف باطنة</h3><span class="price">400 ج</span></div><p>كشف وتشخيص ومتابعة الأمراض المزمنة.</p></div>
+  <div class="card"><div class="ic">🦷</div><div class="srv"><h3>كشف أسنان</h3><span class="price">300 ج</span></div><p>فحص كامل وخطة علاج واضحة قبل أي إجراء.</p></div>
+  <div class="card"><div class="ic">👶</div><div class="srv"><h3>كشف أطفال</h3><span class="price">350 ج</span></div><p>متابعة النمو والتطعيمات في جو هادي للطفل.</p></div>
+  <div class="card"><div class="ic">🫀</div><div class="srv"><h3>رسم قلب</h3><span class="price">250 ج</span></div><p>رسم قلب بالجهاز مع تقرير الطبيب.</p></div>
+  <div class="card"><div class="ic">🧪</div><div class="srv"><h3>تحاليل طبية</h3><span class="price">من 100 ج</span></div><p>تحاليل دورية ونتيجة على واتساب.</p></div>
+  <div class="card"><div class="ic">📡</div><div class="srv"><h3>سونار</h3><span class="price">350 ج</span></div><p>سونار عام وسونار حوض ومتابعة حمل.</p></div>
+ </div>
+</div></section>
+
+<section id="doctors" class="alt"><div class="wrap">
+ <h2>أطباؤنا</h2>
+ <p class="sub">نخبة من الأطباء (أسماء مثال)</p>
+ <div class="grid g4">
+  <div class="card doc"><div class="av">👨‍⚕️</div><h3>د. أحمد المصري</h3><em>استشاري الباطنة</em><small>دكتوراه الباطنة، جامعة القاهرة</small></div>
+  <div class="card doc"><div class="av">👩‍⚕️</div><h3>د. منى حسن</h3><em>استشاري الأطفال</em><small>زمالة طب الأطفال</small></div>
+  <div class="card doc"><div class="av">👨‍⚕️</div><h3>د. كريم عادل</h3><em>جراح أسنان</em><small>ماجستير جراحة الفم</small></div>
+  <div class="card doc"><div class="av">👩‍⚕️</div><h3>د. هبة سمير</h3><em>أخصائية نساء وتوليد</em><small>ماجستير النساء والتوليد</small></div>
+ </div>
+</div></section>
+
+<section id="hours"><div class="wrap">
+ <h2>المواعيد والموقع</h2>
+ <p class="sub">نحن في خدمتك ست أيام في الأسبوع</p>
+ <div class="hours">
+  <div class="card">
+   <div class="hrow"><span>السبت – الأربعاء</span><b>10 ص – 10 م</b></div>
+   <div class="hrow"><span>الخميس</span><b>10 ص – 6 م</b></div>
+   <div class="hrow"><span>الجمعة</span><b class="closed">إجازة</b></div>
+   <div class="hrow"><span>الطوارئ</span><b>اتصل بنا</b></div>
+  </div>
+  <div class="map"><div><span>📍</span><p><b>شارع المثال، مدينة نصر، القاهرة</b></p><p style="color:#4b635f;font-size:14px">بجوار محطة المترو (عنوان مثال)</p><br>
+   <a class="btn btn-o btn-s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nasr+City+Cairo">افتح الموقع على خرائط جوجل</a></div></div>
+ </div>
+</div></section>
+
+<section id="gallery" class="alt"><div class="wrap">
+ <h2>جولة في المركز</h2>
+ <p class="sub">هنا تظهر صور المركز الحقيقية (أماكن الصور في النموذج)</p>
+ <div class="gal"><div>الاستقبال</div><div>غرفة الكشف</div><div>قسم الأسنان</div><div>معمل التحاليل</div><div>غرفة السونار</div><div>صالة الانتظار</div></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <h2>آراء المرضى</h2>
+ <p class="sub">(آراء مثال لعرض الشكل)</p>
+ <div class="grid g3">
+  <div class="card q"><div class="stars">★★★★★</div>الدكتور شرح لي حالتي بالتفصيل والمكان نضيف والمواعيد ملتزمين بيها.<b>محمود ع.</b></div>
+  <div class="card q"><div class="stars">★★★★★</div>حجزت من الموبايل ورديوا عليا في دقايق، وابني ارتاح مع دكتورة الأطفال.<b>سارة ك.</b></div>
+  <div class="card q"><div class="stars">★★★★★</div>أسعار واضحة ومفيش مفاجآت، والتحاليل وصلتني على واتساب.<b>هالة م.</b></div>
+ </div>
+</div></section>
+
+<section id="book" class="alt"><div class="wrap">
+ <h2>احجز موعدك</h2>
+ <p class="sub">املأ البيانات وهيفتح لك واتساب برسالة جاهزة تبعتها للمركز</p>
+ <form id="f">
+  <input id="n" placeholder="الاسم" required>
+  <select id="s"><option>باطنة</option><option>أسنان</option><option>أطفال</option><option>نساء وتوليد</option><option>رسم قلب</option><option>تحاليل</option><option>سونار</option></select>
+  <input id="d" type="date">
+  <button class="btn btn-w" type="submit" style="justify-content:center">أرسل الحجز عبر واتساب</button>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>مركز الشفاء الطبي</b>شارع المثال، مدينة نصر، القاهرة · 01000000000<br>موقع تجريبي لعرض الفكرة، كل البيانات مثال.</div></footer>
+<div class="fab"><a class="btn btn-w" href="https://wa.me/201000000000?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF">💬 احجز عبر واتساب</a></div>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var m='السلام عليكم، أريد حجز كشف '+s.value+'\nالاسم: '+n.value+(d.value?'\nالموعد المفضل: '+d.value:'');
+window.open('https://wa.me/201000000000?text='+encodeURIComponent(m),'_blank');});
+</script>
+</body>
+</html>
