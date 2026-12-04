@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#080607">
+<title>لبسملة</title>
+
+<!--
+  ==================  الأماكن اللي محتاجة تتظبط  ==================
+  1) رسالة مني        : ابحث عن  data-slot="message"
+  2) تاريخ البداية    : تحت في الـ<script>، المتغير  START_DATE
+  3) حاجات بحبها فيكي : ٣ أماكن  data-slot="like"
+  4) الجملة المخفية   : ابحث عن  data-slot="secret"
+  ================================================================
+-->
+
+<style>
+  :root{
+    --bg:#080607;
+    --bg-soft:#0f0a0c;
+    --ink:#f6efec;
+    --muted:#b7a5a4;
+    --rose:#c9737f;
+    --rose-soft:#e2a3ab;
+    --gold:#d9bd94;
+    --line:rgba(201,115,127,.22);
+    --serif:"Amiri","Noto Naskh Arabic","Scheherazade New","Traditional Arabic","Geeza Pro",Georgia,serif;
+    --sans:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 50% -12%, rgba(201,115,127,.16), transparent 62%),
+      radial-gradient(700px 420px at 50% 108%, rgba(217,189,148,.07), transparent 62%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.8;
+    min-height:100vh;
+  }
+  body:not(.opened){overflow:hidden;height:100vh}
+
+  /* ---------- الستارة / المفاجأة ---------- */
+  .veil{
+    position:fixed; inset:0; z-index:40;
+    display:grid; place-items:center;
+    background:radial-gradient(620px 420px at 50% 42%, #191011, #060405 72%);
+    transition:opacity 1.15s ease, transform 1.15s ease, visibility 1.15s;
+  }
+  .veil-inner{max-width:360px;padding:34px 26px;text-align:center}
+  .veil .rose{
+    width:100px;height:100px;color:var(--rose-soft);display:block;margin:0 auto;
+    animation:breathe 7s ease-in-out infinite;
+    filter:drop-shadow(0 0 22px rgba(201,115,127,.35));
+  }
+  @keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+  .veil h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(26px,7.4vw,34px);
+    margin:26px 0 10px;letter-spacing:.01em;
+  }
+  .veil p{color:var(--muted);font-size:14.5px;margin:0 0 30px}
+  .btn-open{
+    font-family:var(--serif);font-size:19px;color:var(--ink);
+    background:linear-gradient(180deg, rgba(201,115,127,.18), rgba(201,115,127,.07));
+    border:1px solid rgba(201,115,127,.55);
+    border-radius:999px;padding:13px 40px;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-open:hover{transform:translateY(-1px);box-shadow:0 10px 30px -14px rgba(201,115,127,.8)}
+  .btn-open:focus-visible{outline:2px solid var(--rose-soft);outline-offset:4px}
+  body.opened .veil{opacity:0;visibility:hidden;transform:scale(1.07)}
+
+  /* ---------- المحتوى ---------- */
+  main{
+    position:relative;z-index:2;
+    max-width:660px;margin:0 auto;
+    padding:0 22px 64px;
+    opacity:0;transform:translateY(14px);
+    transition:opacity 1.2s ease .35s, transform 1.2s ease .35s;
+  }
+  body.opened main{opacity:1;transform:none}
+
+  .petals{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .petal{
+    position:absolute;top:-28px;width:13px;height:13px;
+    background:linear-gradient(155deg,#dc929c,#8e3b48);
+    border-radius:62% 0 62% 0;opacity:0;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{opacity:0;transform:translate3d(0,-40px,0) rotate(0deg)}
+    12%{opacity:.32}
+    85%{opacity:.18}
+    100%{opacity:0;transform:translate3d(-30px,105vh,0) rotate(460deg)}
+  }
+
+  .hero{padding:76px 0 44px;text-align:center}
+  .kicker{
+    color:var(--rose-soft);font-size:12.5px;letter-spacing:.06em;
+    margin:0 0 18px;opacity:.9;
+  }
+  .name{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(52px,16vw,86px);line-height:1.1;margin:0;
+    background:linear-gradient(175deg,#fff6f3 20%,var(--rose-soft) 75%,#a4515e 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-rose{width:76px;height:76px;color:var(--rose);margin:22px auto 20px;opacity:.85}
+  .hero-sub{color:var(--muted);font-size:15px;margin:0 auto;max-width:340px}
+
+  section{margin:0 0 30px}
+  .card-label{
+    font-size:12px;letter-spacing:.08em;color:var(--rose-soft);
+    margin:0 0 12px;padding-right:2px;
+  }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:22px;padding:22px 20px;
+  }
+
+  .slot{
+    border:1px dashed rgba(201,115,127,.45);
+    border-radius:16px;padding:18px 16px;
+    background:rgba(201,115,127,.05);
+  }
+  .slot-tag{
+    display:inline-block;font-size:11px;letter-spacing:.03em;
+    color:var(--rose-soft);border:1px solid rgba(201,115,127,.38);
+    border-radius:999px;padding:2px 11px;margin-bottom:10px;
+  }
+  .slot-text{margin:0;color:var(--muted);font-size:14px;line-height:1.95}
+
+  .count-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;
+  }
+  .count-cell{
+    border:1px solid var(--line);border-radius:16px;padding:14px 6px;
+    background:rgba(255,255,255,.025);
+  }
+  .count-num{
+    display:block;font-family:var(--serif);font-size:30px;line-height:1.2;color:var(--ink);
+  }
+  .count-lbl{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .photo{
+    aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;padding:10px;border-radius:16px;
+  }
+  .photo:first-child{grid-column:1 / -1;aspect-ratio:4/3}
+  .photo svg{width:26px;height:26px;color:rgba(226,163,171,.65)}
+  .photo span{font-size:12px;color:var(--muted)}
+  .hint{color:var(--muted);font-size:12.5px;margin:12px 2px 0}
+
+  .likes-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .like{
+    display:flex;align-items:center;gap:12px;
+    border:1px dashed rgba(201,115,127,.35);border-radius:14px;padding:14px 16px;
+    background:rgba(201,115,127,.04);color:var(--muted);font-size:14px;
+  }
+  .like .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--rose);
+    flex:0 0 auto;opacity:.8;
+  }
+  .like .slot-tag{margin:0 0 0 auto;font-size:10.5px}
+
+  .secret{text-align:center;padding:12px 0 4px}
+  .rose-btn{
+    background:none;border:0;cursor:pointer;color:var(--rose-soft);
+    display:inline-flex;flex-direction:column;align-items:center;gap:10px;
+    font-family:var(--serif);font-size:15px;padding:12px 18px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .rose-btn svg{width:46px;height:46px;transition:transform .5s ease, color .5s ease}
+  .rose-btn:hover svg{transform:rotate(12deg) scale(1.06)}
+  .rose-btn:focus-visible{outline:2px solid var(--rose-soft);outline-offset:6px;border-radius:12px}
+  .secret-text{
+    max-width:400px;margin:16px auto 0;padding:18px 16px;
+    border-radius:16px;border:1px dashed rgba(201,115,127,.4);
+    background:rgba(201,115,127,.05);color:var(--muted);font-size:14px;
+  }
+
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px 0 18px}
+  .divider::before,.divider::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--line))}
+  .divider::after{background:linear-gradient(270deg,transparent,var(--line))}
+  .divider svg{width:20px;height:20px;color:var(--rose);opacity:.9}
+  .closing{text-align:center;margin-top:34px}
+  .closing p{font-family:var(--serif);font-size:17px;margin:0;color:var(--ink);opacity:.92}
+  .closing small{display:block;margin-top:8px;color:var(--muted);font-size:11.5px;opacity:.75}
+
+  [hidden]{display:none !important}
+
+  @media (min-width:768px){
+    main{padding:0 32px 90px}
+    .hero{padding:110px 0 56px}
+    .photo-grid{grid-template-columns:repeat(3,1fr)}
+    .photo:first-child{grid-column:auto;aspect-ratio:3/4}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    body.opened main{opacity:1;transform:none}
+  }
+
+  /* ---------- الموسيقى ---------- */
+  .music{
+    position:fixed;bottom:18px;left:18px;z-index:45;
+    width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(12,8,10,.72);border:1px solid rgba(201,115,127,.42);
+    color:var(--rose-soft);cursor:pointer;backdrop-filter:blur(6px);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .music svg{width:19px;height:19px}
+  .music .ic-off{display:none}
+  .music.is-paused .ic-on{display:none}
+  .music.is-paused .ic-off{display:block}
+  .music:focus-visible{outline:2px solid var(--rose-soft);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="petals" aria-hidden="true"></div>
+
+<!-- الموسيقى: بتحط الأغنية في TRACK_SRC تحت في الـscript -->
+<audio id="bgm" loop preload="auto"></audio>
+
+<!-- المفاجأة -->
+<div class="veil" id="veil">
+  <div class="veil-inner">
+    <svg class="rose" viewBox="26 26 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 60a3 3 0 1 0 6 0a6 6 0 1 1-12 0a9 9 0 1 0 18 0a12 12 0 1 1-24 0a15 15 0 1 0 30 0"/>
+      <path d="M60 32c-15 0-27 12-27 27 0 8 4 15 10 20" opacity=".55"/>
+      <path d="M60 88c15 0 27-12 27-27 0-8-4-15-10-20" opacity=".55"/>
+      <path d="M60 41c-9 0-17 8-17 17 0 6 3 11 8 14" opacity=".3"/>
+      <path d="M60 79c9 0 17-8 17-17 0-6-3-11-8-14" opacity=".3"/>
+    </svg>
+    <h1>فيه حاجة صغيرة مستنياكي</h1>
+    <p>دوسي على الزرار وهتعرفي</p>
+    <button class="btn-open" id="openBtn" type="button">افتحيها</button>
+  </div>
+</div>
+
+<main id="content">
+
+  <header class="hero">
+    <p class="kicker">حاجة صغيرة معمولة ليكي</p>
+    <h1 class="name">بسملة</h1>
+    <svg class="hero-rose" viewBox="26 26 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 60a3 3 0 1 0 6 0a6 6 0 1 1-12 0a9 9 0 1 0 18 0a12 12 0 1 1-24 0a15 15 0 1 0 30 0"/>
+      <path d="M60 32c-15 0-27 12-27 27 0 8 4 15 10 20" opacity=".6"/>
+      <path d="M60 88c15 0 27-12 27-27 0-8-4-15-10-20" opacity=".6"/>
+    </svg>
+    <p class="hero-sub">موقع صغير، فيه كلام مني ليكي، وشوية حاجات لسه بنجهزها.</p>
+  </header>
+
+  <section class="card">
+    <div class="card-label">رسالة مني</div>
+    <div class="slot" data-slot="message">
+      <span class="slot-tag">لسه محتاج يتكتب</span>
+      <p class="slot-text">هنا هتتحط رسالتك ليها. الكلام اللي هنا مؤقت، وأول ما تكتب رسالتك هياخد مكانه.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-label">بقالنا مع بعض</div>
+    <div class="slot" data-slot="date" id="dateSlot">
+      <span class="slot-tag">مكان التاريخ</span>
+      <p class="slot-text">لما نحدد تاريخ البداية، العداد هيشتغل لوحده.</p>
+    </div>
+    <div class="count-grid" id="countGrid" hidden>
+      <div class="count-cell"><span class="count-num" id="cDays">٠</span><span class="count-lbl">يوم</span></div>
+      <div class="count-cell"><span class="count-num" id="cHours">٠</span><span class="count-lbl">ساعة</span></div>
+      <div class="count-cell"><span class="count-num" id="cMins">٠</span><span class="count-lbl">دقيقة</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-label">حاجات بحبها فيكي</div>
+    <ul class="likes-list">
+      <li class="like" data-slot="like"><span class="dot"></span><span>مكان حاجة بتحبيها</span><span class="slot-tag">فاضي</span></li>
+      <li class="like" data-slot="like"><span class="dot"></span><span>مكان حاجة بتحبيها</span><span class="slot-tag">فاضي</span></li>
+      <li class="like" data-slot="like"><span class="dot"></span><span>مكان حاجة بتحبيها</span><span class="slot-tag">فاضي</span></li>
+    </ul>
+  </section>
+
+  <section class="secret">
+    <button class="rose-btn" id="secretBtn" type="button" aria-expanded="false" aria-controls="secretText">
+      <svg viewBox="26 26 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 60a4 4 0 1 0 8 0a8 8 0 1 1-16 0a12 12 0 1 0 24 0"/>
+        <path d="M60 44c-9 0-16 7-16 16" opacity=".6"/>
+        <path d="M60 76c9 0 16-7 16-16" opacity=".6"/>
+      </svg>
+      <span>دوسي على الوردة</span>
+    </button>
+    <p class="secret-text" id="secretText" data-slot="secret" hidden>
+      <span class="slot-tag">مكان الجملة المخفية</span>
+      هنا هتتحط جملة صغيرة، تظهر بس لما تدوس على الوردة.
+    </p>
+  </section>
+
+  <footer class="closing">
+    <div class="divider">
+      <svg viewBox="26 26 68 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <ellipse cx="60" cy="60" rx="28" ry="20" transform="rotate(45 60 60)" opacity=".8"/>
+        <ellipse cx="60" cy="60" rx="28" ry="20" transform="rotate(135 60 60)" opacity=".8"/>
+      </svg>
+    </div>
+    <p>من عبدالرحمن</p>
+    <small>الصفحة دي مش ظاهرة في البحث ومحدش هيوصلها غير باللينك.</small>
+  </footer>
+
+  <button class="music is-paused" id="musicBtn" type="button" aria-label="الموسيقى" aria-pressed="false" hidden>
+    <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+    <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M4 4l16 16"/></svg>
+  </button>
+
+</main>
+
+<script>
+  // ===== تاريخ البداية: حط التاريخ هنا بالشكل ده "2025-01-01T20:00:00+02:00" =====
+  var START_DATE = "";
+
+  var body = document.body;
+  var veil = document.getElementById('veil');
+  var openBtn = document.getElementById('openBtn');
+  var petals = document.querySelector('.petals');
+  var petalTimer = null;
+
+  function startPetals(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (petals.childElementCount) return;
+    for (var i = 0; i < 14; i++){
+      var p = document.createElement('span');
+      p.className = 'petal';
+      p.style.right = (Math.random() * 100) + 'vw';
+      var dur = 9 + Math.random() * 8;
+      p.style.animationDuration = dur.toFixed(1) + 's';
+      p.style.animationDelay = (Math.random() * dur).toFixed(1) + 's';
+      p.style.width = p.style.height = (9 + Math.random() * 8).toFixed(0) + 'px';
+      petals.appendChild(p);
+    }
+  }
+
+  // ===== الموسيقى: حط مسار الأغنية هنا (مثال: "song.mp3" أو لينك mp3) =====
+  var TRACK_SRC = "";
+
+  var audio = document.getElementById('bgm');
+  var musicBtn = document.getElementById('musicBtn');
+
+  function musicUI(playing){
+    musicBtn.classList.toggle('is-paused', !playing);
+    musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', playing ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى');
+  }
+
+  if (TRACK_SRC){
+    audio.src = TRACK_SRC;
+    musicBtn.hidden = false;
+    musicUI(false);
+  }
+
+  function playMusic(){
+    if (!TRACK_SRC) return;
+    audio.volume = 0.5;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ musicUI(false); });
+    else musicUI(true);
+  }
+
+  musicBtn.addEventListener('click', function(){
+    if (audio.paused){ playMusic(); } else { audio.pause(); musicUI(false); }
+  });
+  audio.addEventListener('play', function(){ musicUI(true); });
+  audio.addEventListener('pause', function(){ musicUI(false); });
+
+  function openPage(){
+    body.classList.add('opened');
+    startPetals();
+    playMusic();
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    window.setTimeout(function(){
+      var hero = document.querySelector('.hero');
+      if (hero) hero.setAttribute('tabindex', '-1');
+    }, 100);
+  }
+  openBtn.addEventListener('click', openPage);
+
+  // ===== العداد =====
+  function arNum(n){
+    return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+  function tick(){
+    var start = Date.parse(START_DATE);
+    if (isNaN(start)) return;
+    var diff = Date.now() - start;
+    if (diff < 0) diff = 0;
+    var mins = Math.floor(diff / 60000);
+    document.getElementById('cDays').textContent = arNum(Math.floor(mins / 1440));
+    document.getElementById('cHours').textContent = arNum(Math.floor(mins / 60) % 24);
+    document.getElementById('cMins').textContent = arNum(mins % 60);
+  }
+  if (START_DATE && !isNaN(Date.parse(START_DATE))){
+    document.getElementById('dateSlot').hidden = true;
+    document.getElementById('countGrid').hidden = false;
+    tick();
+    window.setInterval(tick, 30000);
+  }
+
+  // ===== الجملة المخفية =====
+  var secretBtn = document.getElementById('secretBtn');
+  var secretText = document.getElementById('secretText');
+  secretBtn.addEventListener('click', function(){
+    var open = secretText.hidden;
+    secretText.hidden = !open;
+    secretBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+</body>
+</html>
