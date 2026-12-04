@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منيو اسياريل</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f4ead0;color:#2b1a12;padding-bottom:90px}
+header{background:#3b2417;color:#f4ead0;text-align:center;padding:18px 12px}
+header h1{font-size:28px;color:#e8c9a0}
+header p{font-size:13px;margin-top:6px;opacity:.9}
+.demo{background:#e67e22;color:#fff;text-align:center;font-size:12px;padding:5px}
+.info{background:#fff8e6;margin:10px;border-radius:10px;padding:10px;font-size:14px;line-height:1.8}
+.info a{color:#8a4b2a;font-weight:bold}
+h2{background:#8a4b2a;color:#fff;margin:14px 10px 0;padding:8px 12px;border-radius:8px 8px 0 0;font-size:17px}
+.sec{background:#fffdf5;margin:0 10px;border-radius:0 0 8px 8px;border:1px solid #e0d2b0}
+.item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eee3c6}
+.item:last-child{border:0}
+.n{flex:1;font-size:15px}
+.p{font-weight:bold;color:#8a4b2a;white-space:nowrap;font-size:14px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:30px;height:30px;border:0;border-radius:50%;background:#8a4b2a;color:#fff;font-size:18px}
+.q button.m{background:#c9b99a}
+.q span{min-width:18px;text-align:center;font-weight:bold}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#3b2417;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+#bar button{background:#25d366;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:bold}
+#sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5}
+#sheet .box{position:absolute;bottom:0;left:0;right:0;background:#fffdf5;border-radius:16px 16px 0 0;padding:16px;max-height:90vh;overflow:auto}
+#sheet input,#sheet textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #c9b99a;border-radius:8px;font-size:15px;font-family:inherit}
+.row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+.tot{font-weight:bold;font-size:17px;border-top:2px solid #8a4b2a;margin-top:8px;padding-top:8px}
+.go{width:100%;background:#25d366;color:#fff;border:0;border-radius:10px;padding:13px;font-size:17px;font-weight:bold;margin-top:8px}
+.x{background:none;border:0;font-size:14px;color:#8a4b2a;margin-top:6px;width:100%;padding:8px}
+.note{font-size:11px;color:#777;text-align:center;margin:14px 10px}
+</style>
+</head>
+<body>
+<div class="demo">نموذج تجريبي، الأسعار من المنيو المطبوع</div>
+<header><h1 id="rname"></h1><p>مشويات • حواوشي • طواجن • برجر</p></header>
+<div class="info">📍 <span id="raddr"></span><br>🛵 توصيل للمنازل: <a id="rtel"></a></div>
+<div id="menu"></div>
+<p class="note">الأسعار بالجنيه المصري. الطلب بيتبعت على واتساب المطعم وبيأكدوه معاك.</p>
+<div id="bar"><div><div id="cnt">0 صنف</div><b id="sum">0 ج.م</b></div><button onclick="openSheet()">راجع الطلب وابعته</button></div>
+<div id="sheet"><div class="box">
+<h3 style="margin-bottom:8px">طلبك</h3>
+<div id="lines"></div>
+<div class="row tot"><span>الإجمالي (من غير التوصيل)</span><b id="tot"></b></div>
+<input id="nm" placeholder="الاسم">
+<input id="ph" type="tel" placeholder="رقم موبايلك">
+<input id="ad" placeholder="العنوان (للتوصيل)">
+<textarea id="nt" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
+<button class="go" onclick="send()">ابعت الطلب على واتساب</button>
+<button class="x" onclick="closeSheet()">رجوع للمنيو</button>
+</div></div>
+<script>
+/* ===== غيّر هنا فقط ===== */
+var CFG={
+  name:"اسياريل",
+  address:"شارع محمود الشامي ناصية عبد السلام الخبيري، حدائق حلوان",
+  deliveryPhone:"01099004890",
+  whatsapp:"201099004890"  /* رقم واتساب صاحب المطعم بالصيغة الدولية بدون + (غير مؤكد إنه عليه واتساب) */
+};
+var MENU=[
+{t:"المشويات",i:[
+["فرخة شيش",280],["نصف فرخة شيش",135],["ربع فرخة شيش",75],
+["1 ك كفتة بلدي",505],["نصف كفتة بلدي",255],["ربع كفتة بلدي",130],
+["1 ك كفتة ضاني",525],["نصف كفتة ضاني",265],["ربع كفتة ضاني",135],
+["1 ك سجق بلدي",270],["نصف سجق بلدي",170],["ربع سجق بلدي",80]]},
+{t:"صواريخ",i:[
+["صاروخ كفتة",35],["صاروخ طرب فراخ",45],["صاروخ طرب لحمة",55],["صاروخ شيش طاووق",50],["صاروخ سجق",40]]},
+{t:"سمين",i:[
+["رغيف سمين مخصوص",50],["طلب سمين عادي",70],["طلب سمين مخصوص",90]]},
+{t:"حواوشي",i:[
+["حواوشي عادي",50],["حواوشي مكس لحمة وفراخ",75],["حواوشي مكس لحمة وسجق",55],["حواوشي مكس فراخ وسجق",65],
+["حواوشي مكس فراخ لحمة سجق",85],["حواوشي مكس فراخ سجق لحمة",100],["إضافة موزاريلا",20]]},
+{t:"الطواجن",i:[
+["طاجن بطاطس باللحمة",150],["طاجن بسلة باللحمة",150],["طاجن بامية باللحمة",150]]},
+{t:"برجر",i:[["برجر لحمة",50],["برجر لحمة بالجبنة",65]]},
+{t:"الإضافات",i:[["أرز بسمتي",30],["طحينة",20],["سلطة خضراء",20]]}
+];
+var cart={},flat=[];
+document.title="منيو "+CFG.name;
+rname.textContent=CFG.name;raddr.textContent=CFG.address;
+rtel.textContent=CFG.deliveryPhone;rtel.href="tel:"+CFG.deliveryPhone;
+var h="";
+MENU.forEach(function(s){h+="<h2>"+s.t+"</h2><div class='sec'>";
+ s.i.forEach(function(x){var id=flat.length;flat.push(x);
+ h+="<div class='item'><div class='n'>"+x[0]+"</div><div class='p'>"+x[1]+" ج.م</div><div class='q'><button class='m' onclick='ch("+id+",-1)'>−</button><span id='q"+id+"'>0</span><button onclick='ch("+id+",1)'>+</button></div></div>";});
+ h+="</div>";});
+menu.innerHTML=h;
+function ch(id,d){var v=(cart[id]||0)+d;if(v<0)v=0;cart[id]=v;document.getElementById("q"+id).textContent=v;upd();}
+function tot(){var s=0,c=0;for(var k in cart){s+=cart[k]*flat[k][1];c+=cart[k];}return[s,c];}
+function upd(){var t=tot();sum.textContent=t[0]+" ج.م";cnt.textContent=t[1]+" صنف";}
+function openSheet(){var t=tot();if(!t[1]){alert("اختار صنف الأول");return;}
+ var h="";for(var k in cart)if(cart[k])h+="<div class='row'><span>"+cart[k]+" × "+flat[k][0]+"</span><span>"+cart[k]*flat[k][1]+" ج.م</span></div>";
+ lines.innerHTML=h;document.getElementById("tot").textContent=t[0]+" ج.م";sheet.style.display="block";}
+function closeSheet(){sheet.style.display="none";}
+function send(){
+ if(!nm.value.trim()||!ph.value.trim()){alert("اكتب الاسم ورقم الموبايل");return;}
+ var m="طلب جديد من منيو "+CFG.name+"\n\n";
+ for(var k in cart)if(cart[k])m+="• "+cart[k]+" × "+flat[k][0]+" = "+cart[k]*flat[k][1]+" ج.م\n";
+ m+="\nالإجمالي: "+tot()[0]+" ج.م (من غير التوصيل)\nالاسم: "+nm.value.trim()+"\nالموبايل: "+ph.value.trim();
+ if(ad.value.trim())m+="\nالعنوان: "+ad.value.trim();
+ if(nt.value.trim())m+="\nملاحظات: "+nt.value.trim();
+ location.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(m);}
+</script>
+</body>
+</html>
