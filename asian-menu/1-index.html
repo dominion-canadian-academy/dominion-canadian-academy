@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منيو Asian Food</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f4ead0;color:#2b1a12;padding-bottom:90px}
+header{background:#3b2417;color:#f4ead0;text-align:center;padding:18px 12px}
+header h1{font-size:28px;color:#e8c9a0}
+header p{font-size:13px;margin-top:6px;opacity:.9}
+.demo{background:#e67e22;color:#fff;text-align:center;font-size:12px;padding:5px}
+.info{background:#fff8e6;margin:10px;border-radius:10px;padding:10px;font-size:14px;line-height:1.8}
+.info a{color:#8a4b2a;font-weight:bold}
+.d{background:#fff3d6;margin:0 10px;padding:6px 12px;font-size:12px;border:1px solid #e0d2b0;border-bottom:0}
+h2{background:#8a4b2a;color:#fff;margin:14px 10px 0;padding:8px 12px;border-radius:8px 8px 0 0;font-size:17px}
+.sec{background:#fffdf5;margin:0 10px;border-radius:0 0 8px 8px;border:1px solid #e0d2b0}
+.item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eee3c6}
+.item:last-child{border:0}
+.n{flex:1;font-size:15px}
+.p{font-weight:bold;color:#8a4b2a;white-space:nowrap;font-size:14px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:30px;height:30px;border:0;border-radius:50%;background:#8a4b2a;color:#fff;font-size:18px}
+.q button.m{background:#c9b99a}
+.q span{min-width:18px;text-align:center;font-weight:bold}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#3b2417;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+#bar button{background:#25d366;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:bold}
+#sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5}
+#sheet .box{position:absolute;bottom:0;left:0;right:0;background:#fffdf5;border-radius:16px 16px 0 0;padding:16px;max-height:90vh;overflow:auto}
+#sheet input,#sheet textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #c9b99a;border-radius:8px;font-size:15px;font-family:inherit}
+.row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
+.tot{font-weight:bold;font-size:17px;border-top:2px solid #8a4b2a;margin-top:8px;padding-top:8px}
+.go{width:100%;background:#25d366;color:#fff;border:0;border-radius:10px;padding:13px;font-size:17px;font-weight:bold;margin-top:8px}
+.x{background:none;border:0;font-size:14px;color:#8a4b2a;margin-top:6px;width:100%;padding:8px}
+.note{font-size:11px;color:#777;text-align:center;margin:14px 10px}
+</style>
+</head>
+<body>
+<div class="demo">نموذج تجريبي، الأسعار من المنيو المطبوع</div>
+<header><h1 id="rname"></h1><p>أشهى المأكولات الآسيوية والسوشي الياباني • نكهات آسيوية أصلية • جودة طازجة يوميًا</p></header>
+<div class="info">📍 <span id="raddr"></span><br>🛵 خدمة التوصيل: <a id="rtel"></a> - <a href="tel:01551224022">01551224022</a></div>
+<div id="menu"></div>
+<p class="note">الأسعار بالجنيه المصري. الطلب بيتبعت على واتساب المطعم وبيأكدوه معاك.</p>
+<div id="bar"><div><div id="cnt">0 صنف</div><b id="sum">0 ج.م</b></div><button onclick="openSheet()">راجع الطلب وابعته</button></div>
+<div id="sheet"><div class="box">
+<h3 style="margin-bottom:8px">طلبك</h3>
+<div id="lines"></div>
+<div class="row tot"><span>الإجمالي (من غير التوصيل)</span><b id="tot"></b></div>
+<input id="nm" placeholder="الاسم">
+<input id="ph" type="tel" placeholder="رقم موبايلك">
+<input id="ad" placeholder="العنوان (للتوصيل)">
+<textarea id="nt" rows="2" placeholder="ملاحظات (اختياري)"></textarea>
+<button class="go" onclick="send()">ابعت الطلب على واتساب</button>
+<button class="x" onclick="closeSheet()">رجوع للمنيو</button>
+</div></div>
+<script>
+/* ===== غيّر هنا فقط ===== */
+var CFG={
+  name:"Asian Food",
+  address:"حدائق حلوان، بجوار محطة مترو حدائق حلوان",
+  deliveryPhone:"01097751525",  /* رقم التوصيل الأول؛ التاني 01551224022 */
+  whatsapp:"201097751525"  /* رقم واتساب الطلبات (أكده المستخدم)، بالصيغة الدولية بدون + */
+};
+var MENU=[
+{t:"١. نيجيري وساشيمي (طازج يوميًا)",i:[
+["نيجيري سلمون (2 بيس)",60],["نيجيري تونة (2 بيس)",60],["نيجيري شيرمب مسلوق (2 بيس)",60],["نيجيري شيرمب فرايد (2 بيس)",60],["نيجيري كراب (2 بيس)",40],["ساشيمي سلمون (3 بيس)",120],["ساشيمي تونة (3 بيس)",110]]},
+{t:"٢. المقبلات والسلطات",i:[
+["سلطة فراخ بالمايونيز",150],["سلطة كراب الشهيرة",100],["سلطة جلاس نودلز",100],["إسبرنج رول خضار",50],["إسبرنج رول فراخ",80],["إسبرنج رول لحمة",90],["إسبرنج رول جمبري",120],["دمبلينج لحمة",100],["وتنان فراخ",80]]},
+{t:"٣. الشوربة الآسيوية",i:[
+["شوربة توم يام",160],["شوربة فواكه البحر (سي فود)",180],["شوربة سي فود بالكريمة",250],["شوربة كريمة الجمبري",250],["شوربة كريمة الفطر",160],["شوربة مامي نودلز",160]]},
+{t:"٤. رولز السوشي الفاخر - رو (4 قطع)",i:[
+["كاليفورنيا رول",80],["كاليفورنيا كافيار",100],["ساكي رول",100],["كلاسيك برمودا",100],["كريسبي شرمب",90],["نيو فلادلفيا",80],["سمر رول",110],["بينك بانثر",100],["ريد برمودا",150],["فلادلفيا سلمون",100],["سبايسي تونة",80]]},
+{t:"٥. فرايد وهوت رولز (4 قطع مقلية)",i:[
+["هوت كراب",60],["هالوين كراب",60],["فولكانو",110],["نيو فولكانو",110],["هوت سلمون",60],["هوت شرمب",80],["هوت ليمون",80],["جولدن برمودا",100],["اسبايدر شرمب",90],["هالبينو",110],["ليمون شرمب",90],["أوشي فرايد بانكوك",120],["كاتسو بايتس بانكوك",190]]},
+{t:"٦. وجبات الدجاج المتكاملة",d:"كل وجبة تشمل: أرز أو نودلز خضار + 2 قطعة إسبرنج رول خضار مجانًا",i:[
+["وجبة فراخ سويت آند سور",220],["وجبة فراخ كاري صوص",240],["وجبة فراخ أوستر صوص",240],["وجبة فراخ سيشوان صوص",240],["وجبة فراخ كمباو صوص",260],["وجبة فراخ ترياكي صوص",240]]},
+{t:"٧. وجبات اللحم المتكاملة",d:"كل وجبة تشمل: أرز أو نودلز خضار + 2 قطعة إسبرنج رول خضار مجانًا",i:[
+["وجبة بيف ترياكي صوص",300],["وجبة بيف سويت آند سور",280],["وجبة بيف كاري صوص",300],["وجبة بيف أوستر صوص",280],["وجبة بيف سيشوان صوص",290],["وجبة بيف كمباو صوص",300]]},
+{t:"٨. الأطباق الإسبشيل",i:[
+["فراخ كاجو",320],["فراخ تندوري",280],["فراخ وايت صوص بالمشروم",320],["فراخ ساتاي",200],["فراخ باربيكيو",320],["فراخ سيزلر",320],["فراخ شانتونج",280],["كرات لحم حارة",280],["لحمة باربيكيو",320],["لحمة سيزلر",320],["بيف بروكلي",300]]},
+{t:"٩. قسم النودلز والباتاي",i:[
+["نودلز خضار مشكل",120],["نودلز فراخ",180],["نودلز لحم",220],["نودلز جمبري",250],["نودلز مكس سي فود",300],["باتاي تايلاندي (Pad Thai)",250],["جلاس نودلز خضار",120],["جلاس نودلز فراخ",180],["جلاس نودلز لحم",220],["جلاس نودلز جمبري",250]]},
+{t:"١٠. أطباق الأرز",i:[
+["أرز ستيم سادة",55],["أرز بالخضار",75],["أرز برياني فاخر",75],["أرز فراخ",120],["أرز لحم",150],["أرز جمبري",200],["أرز بايلا سي فود",280]]},
+{t:"١١. أطباق الجمبري الخاصة",i:[
+["جمبري كاجو",320],["جمبري كاري أصفر",300],["جمبري سيشوان حار",300],["جمبري كريسبي",300],["جمبري سويت آند سور",300]]},
+{t:"١٢. الإضافات",i:[["إكسترا فراخ",160]]}
+];
+var cart={},flat=[];
+document.title="منيو "+CFG.name;
+rname.textContent=CFG.name;raddr.textContent=CFG.address;
+rtel.textContent=CFG.deliveryPhone;rtel.href="tel:"+CFG.deliveryPhone;
+var h="";
+MENU.forEach(function(s){h+="<h2>"+s.t+"</h2>"+(s.d?"<div class='d'>"+s.d+"</div>":"")+"<div class='sec'>";
+ s.i.forEach(function(x){var id=flat.length;flat.push(x);
+ h+="<div class='item'><div class='n'>"+x[0]+"</div><div class='p'>"+x[1]+" ج.م</div><div class='q'><button class='m' onclick='ch("+id+",-1)'>−</button><span id='q"+id+"'>0</span><button onclick='ch("+id+",1)'>+</button></div></div>";});
+ h+="</div>";});
+menu.innerHTML=h;
+function ch(id,d){var v=(cart[id]||0)+d;if(v<0)v=0;cart[id]=v;document.getElementById("q"+id).textContent=v;upd();}
+function tot(){var s=0,c=0;for(var k in cart){s+=cart[k]*flat[k][1];c+=cart[k];}return[s,c];}
+function upd(){var t=tot();sum.textContent=t[0]+" ج.م";cnt.textContent=t[1]+" صنف";}
+function openSheet(){var t=tot();if(!t[1]){alert("اختار صنف الأول");return;}
+ var h="";for(var k in cart)if(cart[k])h+="<div class='row'><span>"+cart[k]+" × "+flat[k][0]+"</span><span>"+cart[k]*flat[k][1]+" ج.م</span></div>";
+ lines.innerHTML=h;document.getElementById("tot").textContent=t[0]+" ج.م";sheet.style.display="block";}
+function closeSheet(){sheet.style.display="none";}
+function send(){
+ if(!nm.value.trim()||!ph.value.trim()){alert("اكتب الاسم ورقم الموبايل");return;}
+ var m="طلب جديد من منيو "+CFG.name+"\n\n";
+ for(var k in cart)if(cart[k])m+="• "+cart[k]+" × "+flat[k][0]+" = "+cart[k]*flat[k][1]+" ج.م\n";
+ m+="\nالإجمالي: "+tot()[0]+" ج.م (من غير التوصيل)\nالاسم: "+nm.value.trim()+"\nالموبايل: "+ph.value.trim();
+ if(ad.value.trim())m+="\nالعنوان: "+ad.value.trim();
+ if(nt.value.trim())m+="\nملاحظات: "+nt.value.trim();
+ location.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(m);}
+</script>
+</body>
+</html>
